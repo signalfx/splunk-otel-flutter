@@ -5,6 +5,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// AGP resolves Netty separately for the app's host-side Unified Test Platform.
+configurations.matching { it.name.startsWith("_internal-unified-test-platform") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "io.netty") {
+            useVersion("4.1.139.Final")
+            because("CVE-2026-142443, CVE-2026-142444")
+        }
+    }
+}
+
 android {
     namespace = "com.splunk.rum.flutter.root.exampleapp.root_example_app"
     compileSdk = flutter.compileSdkVersion
