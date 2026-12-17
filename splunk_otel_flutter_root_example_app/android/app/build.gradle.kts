@@ -5,12 +5,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// AGP resolves Netty and Kotlin separately for the app's host-side Unified Test Platform.
+// AGP resolves Netty separately for the app's host-side Unified Test Platform.
 configurations.matching { it.name.startsWith("_internal-unified-test-platform") }.configureEach {
-    dependencyConstraints.add(project.dependencies.constraints.create("org.jetbrains.kotlin:kotlin-stdlib:2.5.0") {
-        because("CVE-2026-135284")
-    })
-
     resolutionStrategy.eachDependency {
         if (requested.group == "io.netty") {
             useVersion("4.1.139.Final")

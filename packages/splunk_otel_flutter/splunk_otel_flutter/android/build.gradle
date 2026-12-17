@@ -54,13 +54,9 @@ if (project.extensions.findByName("kotlin") == null) {
 }
 
 // AGP adds these configurations to every module for its Unified Test Platform, which only runs
-// instrumented tests. It resolves Netty, protobuf, Guava, and Kotlin on the host JVM.
+// instrumented tests. It resolves Netty, protobuf, and Guava on the host JVM.
 // These dependencies are not packaged into the published AAR.
 configurations.matching { it.name.startsWith("_internal-unified-test-platform") }.configureEach {
-    dependencyConstraints.add(project.dependencies.constraints.create("org.jetbrains.kotlin:kotlin-stdlib:2.5.0") {
-        because("CVE-2026-135284")
-    })
-
     resolutionStrategy.eachDependency { details ->
         if (details.requested.group == "io.netty") {
             details.useVersion("4.1.139.Final")
